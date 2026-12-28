@@ -111,6 +111,23 @@ export function SettingsPanel({ settings, onChange, cities, templates }: Props) 
           <option value={4}>4</option>
         </select>
       </label>
+      {settings.perSheet > 1 && (
+        <div className="ed-stacking">
+          <div className="ed-piles" aria-hidden="true">
+            {Array.from({ length: settings.perSheet }, (_, i) => (
+              <span key={i}>{i + 1}</span>
+            ))}
+          </div>
+          <ol>
+            <li>Print single-sided and keep the sheets in order, first sheet on top.</li>
+            <li>Cut the whole stack at once along the edge marks.</li>
+            <li>
+              Stack the piles with 1 on top{settings.perSheet === 4 && ', then 2, 3'} and {settings.perSheet} at the bottom.
+            </li>
+          </ol>
+          <p>The days are then in order, so dates on one sheet are not consecutive. Any blanks end up at the back.</p>
+        </div>
+      )}
       <div className="ed-row">
         <label>
           Accent colour

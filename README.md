@@ -34,6 +34,14 @@ Your work is saved in the browser. Use **Export JSON** for a backup or to move i
 
 ## Print and bind
 
-Print single-sided at 100%. With 2 or 4 pages per sheet, cut the whole stack along the edge marks, then place the piles on top of each other: left to right, top row first. The days are then in order. Clip or staple along the top strip, above the dotted line.
+Print single-sided at 100%, then clip or staple along the top strip, above the dotted line.
+
+With 2 or 4 pages per sheet, the pages are arranged for cutting as one stack, so dates on the same sheet are not consecutive:
+
+1. Keep the printed sheets in order, first sheet on top.
+2. Cut the whole stack at once along the edge marks.
+3. Stack the piles in this order, top to bottom: top left, top right, bottom left, bottom right. With 2 per sheet: left, then right.
+
+The days are then in order, with any blanks at the back.
 
 Supported dates are 2020 to 2049.
