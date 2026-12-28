@@ -22,6 +22,33 @@
   transform-origin: top left;
 }
 
+.print-ruler {
+  position: absolute;
+  top: 6mm;
+  left: 6mm;
+  width: 58mm;
+  box-sizing: border-box;
+  padding: 2mm 4mm;
+  border: 1px solid #1a1a1a;
+  background: #fff;
+  color: #1a1a1a;
+  font: 600 2.4mm/1.3 Archivo, sans-serif;
+}
+
+.print-ruler svg {
+  display: block;
+  width: 50mm;
+  height: 3.4mm;
+  margin-bottom: 1mm;
+  overflow: visible;
+}
+
+.print-ruler path {
+  fill: none;
+  stroke: #1a1a1a;
+  stroke-width: 0.25;
+}
+
 .print-tick {
   position: absolute;
   background: #8a8a8a;

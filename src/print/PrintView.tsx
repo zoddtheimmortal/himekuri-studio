@@ -41,7 +41,26 @@ function cutTicks({ sheetW, sheetH, cols, rows, slotW, slotH }: Layout) {
   return ticks
 }
 
-export function PrintView({ project, days, onDone }: { project: Project; days: DayData[]; onDone: () => void }) {
+function Ruler() {
+  return (
+    <div className="print-ruler">
+      <svg viewBox="0 0 50 3.4">
+        <path d="M0 0V3M10 1V3M20 1V3M30 1V3M40 1V3M50 0V3M0 3H50" />
+      </svg>
+      This line should be exactly 5 cm. If not, set the print scale to 100%.
+    </div>
+  )
+}
+
+interface Props {
+  project: Project
+  days: DayData[]
+  testPage?: number
+  onDone: () => void
+}
+
+// With `testPage`, prints only the sheet that page is on, plus a ruler.
+export function PrintView({ project, days, testPage, onDone }: Props) {
   const { settings } = project
   const { CoverPage, DailyPage } = getTemplate(settings.templateId)
   const layout = sheetLayout(settings.paper, settings.perSheet)
@@ -49,7 +68,9 @@ export function PrintView({ project, days, onDone }: { project: Project; days: D
     ...(settings.cover ? [<CoverPage key="cover" settings={settings} dayCount={days.length} />] : []),
     ...days.map((day) => <DailyPage key={day.iso} day={day} settings={settings} />),
   ]
-  const sheets = stackOrder(pages.length, settings.perSheet)
+  const allSheets = stackOrder(pages.length, settings.perSheet)
+  const testing = testPage !== undefined
+  const sheets = testing ? [allSheets[testPage % allSheets.length]] : allSheets
   const sheetSize = { width: `${layout.sheetW}mm`, height: `${layout.sheetH - PAGE_ROUNDING_MM}mm` }
   const finish = useEffectEvent(onDone)
 
@@ -73,7 +94,7 @@ export function PrintView({ project, days, onDone }: { project: Project; days: D
   return (
     <>
       <style>{`@page { size: ${layout.sheetW}mm ${layout.sheetH}mm; margin: 0 }`}</style>
-      {settings.perSheet > 1 && (
+      {settings.perSheet > 1 && !testing && (
         <div className="print-sheet" style={{ ...sheetSize, breakAfter: 'page' }}>
           <StackingGuide perSheet={settings.perSheet} />
         </div>
@@ -113,6 +134,7 @@ export function PrintView({ project, days, onDone }: { project: Project; days: D
             </div>
           ))}
           {cutTicks(layout)}
+          {testing && <Ruler />}
         </div>
       ))}
     </>

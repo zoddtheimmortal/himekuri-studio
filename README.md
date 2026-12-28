@@ -43,6 +43,8 @@ Press **Today** in the editor, or open [himekuri-studio.vercel.app/#today](https
 
 ## Print and bind
 
+Before printing the whole calendar, press **Print test sheet**. It prints only the sheet with the page you are viewing, plus a 5 cm line: measure it to check that your printer is not scaling the page.
+
 Print single-sided at 100%, then clip or staple along the top strip, above the dotted line.
 
 | Pages per sheet | Page size on A4 | Sheets for 2027 with a cover |

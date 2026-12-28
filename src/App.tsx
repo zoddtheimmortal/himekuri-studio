@@ -25,7 +25,7 @@ export default function App() {
   const showToday = useSyncExternalStore(onHashChange, () => location.hash === '#today')
   const [project, setProject] = useProject()
   const [page, setPage] = useState('cover')
-  const [printing, setPrinting] = useState(false)
+  const [printing, setPrinting] = useState<'all' | 'test' | null>(null)
   const [importError, setImportError] = useState('')
   const fileInput = useRef<HTMLInputElement>(null)
 
@@ -76,12 +76,13 @@ export default function App() {
     return (
       <>
         <div className="app-overlay" role="status">
-          Preparing {pages.length} pages…
+          {printing === 'test' ? 'Preparing a test sheet…' : `Preparing ${pages.length} pages…`}
         </div>
         <PrintView
           project={project}
           days={dates.map((iso) => buildDay(iso, project, PROVERBS))}
-          onDone={() => setPrinting(false)}
+          testPage={printing === 'test' ? index : undefined}
+          onDone={() => setPrinting(null)}
         />
       </>
     )
@@ -133,17 +134,27 @@ export default function App() {
           </button>
           <button
             type="button"
+            disabled={!pages.length}
+            onClick={() => {
+              setPage(current)
+              setPrinting('test')
+            }}
+          >
+            Print test sheet
+          </button>
+          <button
+            type="button"
             className="ed-primary"
             disabled={!pages.length}
             onClick={() => {
               setPage(current)
-              setPrinting(true)
+              setPrinting('all')
             }}
           >
             Export PDF
           </button>
         </div>
-        <p className="app-hint">In the print dialog choose Save as PDF, margins None, scale 100%.</p>
+        <p className="app-hint">In the print dialog choose margins None and scale 100%. Pick Save as PDF, or your printer for a test sheet.</p>
         {importError && (
           <p className="app-error" role="alert">
             {importError}
