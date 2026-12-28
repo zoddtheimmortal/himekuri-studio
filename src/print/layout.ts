@@ -7,11 +7,17 @@ export const PAPER_MM: Record<Paper, { w: number; h: number }> = {
 
 export const PAGE_WIDTH_MM = 210
 
+export const GRID: Record<PerSheet, { cols: number; rows: number }> = {
+  1: { cols: 1, rows: 1 },
+  2: { cols: 2, rows: 1 },
+  4: { cols: 2, rows: 2 },
+  8: { cols: 4, rows: 2 },
+}
+
 export function sheetLayout(paper: Paper, perSheet: PerSheet) {
   const { w, h } = PAPER_MM[paper]
-  const [sheetW, sheetH] = perSheet === 2 ? [h, w] : [w, h]
-  const cols = perSheet === 1 ? 1 : 2
-  const rows = perSheet === 4 ? 2 : 1
+  const { cols, rows } = GRID[perSheet]
+  const [sheetW, sheetH] = cols > rows ? [h, w] : [w, h]
   const slotW = sheetW / cols
   const slotH = sheetH / rows
   const scale = slotW / PAGE_WIDTH_MM

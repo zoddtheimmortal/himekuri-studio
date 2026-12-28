@@ -4,6 +4,12 @@
   font-family: Archivo, sans-serif;
 }
 
+.stack-cut {
+  stroke: #b0002d;
+  stroke-width: 0.8;
+  stroke-dasharray: 2.5 2;
+}
+
 .stack-live {
   font-size: 13px;
 }
@@ -23,7 +29,7 @@
 }
 
 .stack-live .stack-sheet,
-.stack-live .stack-cuts,
+.stack-live .stack-cut,
 .stack-live .stack-done {
   transition: opacity 0.3s;
 }

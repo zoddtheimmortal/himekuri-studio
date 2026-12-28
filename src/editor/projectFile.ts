@@ -44,7 +44,7 @@ export function parseProject(json: string): Project {
   check(isString(s.templateId), 'template is missing')
   check(isRangeDate(s.start) && isRangeDate(s.end), `dates must be YYYY-MM-DD from ${MIN_DATE} to ${MAX_DATE}`)
   check(s.paper === 'A4' || s.paper === 'Letter', 'paper must be A4 or Letter')
-  check(s.perSheet === 1 || s.perSheet === 2 || s.perSheet === 4, 'pages per sheet must be 1, 2 or 4')
+  check([1, 2, 4, 8].includes(s.perSheet as number), 'pages per sheet must be 1, 2, 4 or 8')
   check(isString(s.accent) && /^#[0-9a-f]{6}$/i.test(s.accent), 'accent must be a colour like #B0002D')
   check(typeof s.cover === 'boolean', 'cover must be true or false')
   const city = s.city

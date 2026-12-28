@@ -110,8 +110,12 @@ export function SettingsPanel({ settings, onChange, cities, templates }: Props) 
           <option value={1}>1</option>
           <option value={2}>2</option>
           <option value={4}>4</option>
+          <option value={8}>8</option>
         </select>
       </label>
+      {settings.perSheet === 8 && (
+        <p>Pages are about 7 × 11 cm, so small text will be hard to read. Swiss Minimal is the clearest at this size.</p>
+      )}
       {settings.perSheet > 1 && <StackingAnimation key={settings.perSheet} perSheet={settings.perSheet} />}
       <div className="ed-row">
         <label>

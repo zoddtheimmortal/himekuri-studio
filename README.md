@@ -36,11 +36,11 @@ Your work is saved in the browser. Use **Export JSON** for a backup or to move i
 
 Print single-sided at 100%, then clip or staple along the top strip, above the dotted line.
 
-With 2 or 4 pages per sheet, the pages are arranged for cutting as one stack, so dates on the same sheet are not consecutive. The first sheet of the PDF is a picture guide; set it aside, then:
+With 2, 4 or 8 pages per sheet, the pages are arranged for cutting as one stack, so dates on the same sheet are not consecutive. The first sheet of the PDF is a picture guide; set it aside, then:
 
 1. Keep the printed sheets in order, first sheet on top.
 2. Cut the whole stack at once along the edge marks.
-3. Stack the piles in this order, top to bottom: top left, top right, bottom left, bottom right. With 2 per sheet: left, then right.
+3. Stack the piles in this order, top to bottom: left to right along the top row, then left to right along the bottom row.
 
 The days are then in order, with any blanks at the back.
 

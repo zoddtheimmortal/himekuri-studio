@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react'
 
 export type Paper = 'A4' | 'Letter'
-export type PerSheet = 1 | 2 | 4
+export type PerSheet = 1 | 2 | 4 | 8
 
 export interface City { name: string; lat: number; lon: number; tz: string }
 
