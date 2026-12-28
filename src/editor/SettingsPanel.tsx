@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { defaultProject, MAX_DATE, MIN_DATE } from '../defaults'
-import type { City, Paper, PerSheet, Settings } from '../types'
+import { MAX_DATE, MIN_DATE } from '../defaults'
+import type { City, Paper, PerSheet, Settings, Template } from '../types'
 import { DraftInput } from './DraftInput'
 import { isCoordinate, isRangeDate } from './projectFile'
 import './editor.css'
@@ -9,13 +9,12 @@ interface Props {
   settings: Settings
   onChange(patch: Partial<Settings>): void
   cities: City[]
-  templates: { id: string; name: string }[]
+  templates: Template[]
 }
 
 const firstYear = Number(MIN_DATE.slice(0, 4))
 const YEARS = Array.from({ length: Number(MAX_DATE.slice(0, 4)) - firstYear + 1 }, (_, i) => String(firstYear + i))
 const ZONES = Intl.supportedValuesOf('timeZone')
-const DEFAULT_ACCENT = defaultProject().settings.accent
 
 export function SettingsPanel({ settings, onChange, cities, templates }: Props) {
   const { start, end, city } = settings
@@ -26,6 +25,11 @@ export function SettingsPanel({ settings, onChange, cities, templates }: Props) 
   const custom = choseCustom || listed < 0
   const year = start.slice(0, 4)
   const wholeYear = start === `${year}-01-01` && end === `${year}-12-31`
+
+  const accentOf = (id: string) => (templates.find((t) => t.id === id) ?? templates[0]).accent
+  const usesDefaultAccent = settings.accent.toLowerCase() === accentOf(settings.templateId).toLowerCase()
+  const changeTemplate = (templateId: string) =>
+    onChange(usesDefaultAccent ? { templateId, accent: accentOf(templateId) } : { templateId })
 
   const setCity = (patch: Partial<City>) => onChange({ city: { ...city, ...patch } })
   const coordinate = (label: string, key: 'lat' | 'lon', limit: number) => (
@@ -61,7 +65,7 @@ export function SettingsPanel({ settings, onChange, cities, templates }: Props) 
       <h2>Settings</h2>
       <label>
         Template
-        <select value={settings.templateId} onChange={(e) => onChange({ templateId: e.target.value })}>
+        <select value={settings.templateId} onChange={(e) => changeTemplate(e.target.value)}>
           {templates.map((t) => (
             <option key={t.id} value={t.id}>
               {t.name}
@@ -112,7 +116,7 @@ export function SettingsPanel({ settings, onChange, cities, templates }: Props) 
           Accent colour
           <input type="color" value={settings.accent} onChange={(e) => onChange({ accent: e.target.value })} />
         </label>
-        <button type="button" onClick={() => onChange({ accent: DEFAULT_ACCENT })}>
+        <button type="button" onClick={() => onChange({ accent: accentOf(settings.templateId) })}>
           Reset colour
         </button>
       </div>

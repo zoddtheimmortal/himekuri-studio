@@ -1,11 +1,10 @@
 import type { CSSProperties } from 'react'
 import type { CoverPageProps } from '../../types'
+import { coverYears } from '../shared'
 import { Numeral } from './Numeral'
 import { Rules, TearStrip } from './parts'
 
 export function CoverPage({ settings, dayCount }: CoverPageProps) {
-  const from = settings.start.slice(0, 4)
-  const to = settings.end.slice(0, 4)
   return (
     <article className="hk-page hk-cover" style={{ '--accent': settings.accent } as CSSProperties}>
       <TearStrip />
@@ -15,7 +14,7 @@ export function CoverPage({ settings, dayCount }: CoverPageProps) {
       </div>
       <div className="hk-cover-foot">
         <div className="hk-cover-year">
-          <Numeral value={from === to ? from : `${from}–${to}`} width={150} height={30} color="currentColor" />
+          <Numeral value={coverYears(settings)} width={150} height={30} color="currentColor" />
         </div>
         <div className="hk-cover-name"><Rules />JAPANESE DAILY TEAR-OFF CALENDAR</div>
         <div className="hk-cover-features">Japanese holidays · 24 solar terms · Rokuyō daily luck · Moon phases</div>

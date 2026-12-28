@@ -60,6 +60,7 @@ export interface CoverPageProps { settings: Settings; dayCount: number }
 export interface Template {
   id: string
   name: string
+  accent: string
   DailyPage: ComponentType<DailyPageProps>
   CoverPage: ComponentType<CoverPageProps>
 }

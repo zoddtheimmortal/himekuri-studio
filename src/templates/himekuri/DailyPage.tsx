@@ -1,19 +1,12 @@
 import type { CSSProperties, ReactNode } from 'react'
-import type { DailyPageProps, DayData } from '../../types'
+import type { DailyPageProps } from '../../types'
+import { occasion, occasionsEn, pad } from '../shared'
 import { MiniCalendar } from './MiniCalendar'
 import { MoonIcon } from './MoonIcon'
 import { Numeral } from './Numeral'
 import { Frame, Rules, TearStrip } from './parts'
 
 const MEMO_LINES = 16
-const pad = (n: number) => String(n).padStart(2, '0')
-
-function occasion(day: DayData) {
-  if (day.holiday) return { caption: '国民の祝日', label: day.holiday.jp }
-  if (day.events.length) return { caption: '記念日', label: day.events[0] }
-  if (day.term.starts) return { caption: '二十四節気', label: day.term.kanji }
-  return null
-}
 
 function Occasion({ caption, label }: { caption: string; label: string }) {
   // A curly apostrophe stands upright in vertical text and breaks up the word.
@@ -50,7 +43,6 @@ export function DailyPage({ day, settings }: DailyPageProps) {
   const { sun, moon, lunar, rokuyo, term, words, sign } = day
   const special = occasion(day)
   const month = String(day.month)
-  const extras = [...(day.holiday ? [day.holiday.en] : []), ...day.events]
   return (
     <article className="hk-page" style={{ '--accent': settings.accent } as CSSProperties}>
       <TearStrip />
@@ -103,7 +95,7 @@ export function DailyPage({ day, settings }: DailyPageProps) {
         <Rules />
         <div className="hk-stats">
           <div className="hk-stat-row">
-            <Stat en="MOON" jp="月齢"><MoonIcon lit={moon.lit} waxing={moon.waxing} /><small>{moon.age.toFixed(1)}</small></Stat>
+            <Stat en="MOON" jp="月齢"><MoonIcon moon={moon} /><small>{moon.age.toFixed(1)}</small></Stat>
             <Stat en="SUNRISE" jp="日の出"><SunIcon /><small>{sun.rise ?? '—'}</small></Stat>
             <Stat en="SUNSET" jp="日の入"><SunIcon set /><small>{sun.set ?? '—'}</small></Stat>
             <Stat en="DAYLIGHT" jp="昼の長さ">
@@ -124,7 +116,7 @@ export function DailyPage({ day, settings }: DailyPageProps) {
           <div className="hk-luck-title">{rokuyo.romaji} — {rokuyo.title}</div>
           <div className="hk-luck-en">{rokuyo.en}</div>
           <div className="hk-luck-jp">{rokuyo.jp}</div>
-          <div className="hk-term"><b>{term.en}</b> · {[term.romaji, 'solar term', ...extras].join(' · ')}</div>
+          <div className="hk-term"><b>{term.en}</b> · {[term.romaji, 'solar term', ...occasionsEn(day)].join(' · ')}</div>
         </div>
       </section>
 
