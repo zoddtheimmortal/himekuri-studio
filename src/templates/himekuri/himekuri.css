@@ -1,0 +1,549 @@
+.hk-page {
+  --ink: #1a1a1a;
+  --grey: #8a8a8a;
+  --sans: Archivo, 'Noto Sans JP', sans-serif;
+  --jp: 'Noto Sans JP', sans-serif;
+  --mincho: 'Noto Serif JP', serif;
+  width: 210mm;
+  height: 100%;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0 10mm 9mm;
+  background: #fff;
+  color: var(--ink);
+  font: 500 2.4mm/1.25 var(--sans);
+  text-align: left;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.hk-page * {
+  box-sizing: border-box;
+}
+.hk-label {
+  color: var(--grey);
+  font-size: 2.15mm;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.hk-page svg {
+  overflow: visible;
+}
+.hk-rules {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.5mm;
+}
+.hk-stat-box .hk-rules,
+.hk-sign-box .hk-rules {
+  stroke-width: 0.35mm;
+}
+.hk-stat-box rect {
+  rx: 2.5mm;
+}
+.hk-sign-box rect {
+  rx: 2mm;
+}
+.hk-band > .hk-rules line:first-child,
+.hk-cover-name line:first-child {
+  stroke-width: 0.6mm;
+}
+.hk-band > .hk-rules line:last-child {
+  stroke-width: 0.3mm;
+}
+.hk-cover-name line:last-child {
+  stroke-width: 0.2mm;
+}
+.hk-numeral {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hk-tear {
+  flex: none;
+  height: 20.2mm;
+  margin-bottom: 1.8mm;
+  padding-top: 15.4mm;
+  border-bottom: 0.25mm dotted var(--grey);
+  color: var(--grey);
+  font-size: 2mm;
+  letter-spacing: 0.06em;
+  line-height: 2.4mm;
+  text-align: center;
+}
+
+/* Upper area */
+.hk-upper {
+  flex: 3 1 0;
+  min-height: 137mm;
+  max-height: 150mm;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / 42mm minmax(0, 1fr) 42mm;
+  padding-bottom: 7.5mm;
+}
+.hk-weekday,
+.hk-era {
+  position: relative;
+  text-align: center;
+}
+.hk-weekday {
+  grid-area: 1 / 1;
+  align-self: start;
+  height: 11mm;
+  font-size: 4.2mm;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 11mm;
+}
+.hk-left {
+  grid-area: 2 / 1;
+  position: relative;
+  padding-top: 2.4mm;
+}
+.hk-weekday-jp {
+  width: 19mm;
+  margin: 0 auto;
+  font: 900 18.8mm/20.4mm var(--jp);
+  word-break: break-all;
+}
+.hk-side-proverb {
+  position: absolute;
+  top: 3.6mm;
+  right: 33.2mm;
+  max-width: 8.4mm;
+  max-height: 58mm;
+  overflow: hidden;
+  writing-mode: vertical-rl;
+  font: 500 3.3mm/4.2mm var(--mincho);
+  letter-spacing: 0.12em;
+}
+.hk-left-foot {
+  grid-area: 3 / 1;
+}
+.hk-day {
+  grid-area: 1 / 2 / -1 / 2;
+  min-height: 0;
+  padding-top: 14mm;
+}
+.hk-era {
+  grid-area: 1 / 3;
+  height: 13mm;
+  padding-top: 2.4mm;
+}
+.hk-era b {
+  display: block;
+  font: 700 4.2mm/4.8mm var(--jp);
+}
+.hk-era span {
+  font-size: 2.4mm;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 3.8mm;
+}
+.hk-right {
+  grid-area: 2 / 3;
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  padding-top: 4.6mm;
+}
+.hk-occasion {
+  position: absolute;
+  top: 4.6mm;
+  left: 0;
+  width: 22mm;
+  height: 58mm;
+}
+.hk-occasion b,
+.hk-occasion span {
+  position: absolute;
+  top: 0;
+  writing-mode: vertical-rl;
+}
+.hk-occasion b {
+  left: 7mm;
+  max-width: 15.7mm;
+  max-height: 58mm;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-family: var(--jp);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.1em;
+}
+.hk-occasion span {
+  left: 0;
+  font-size: 3mm;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+.hk-month {
+  width: 17mm;
+  text-align: center;
+}
+.hk-month-size {
+  display: block;
+  width: 9mm;
+  margin: 0 auto 2.6mm;
+  font-family: var(--jp);
+  font-weight: 700;
+}
+.hk-month-num {
+  font: 900 16mm/16.6mm var(--jp);
+  white-space: nowrap;
+}
+.hk-month-wide {
+  margin: 0 -5mm;
+  transform: scaleX(0.74);
+}
+.hk-month-en {
+  margin-top: 1.8mm;
+  font-size: 2.4mm;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.hk-right-foot {
+  grid-area: 3 / 3;
+}
+
+.hk-mini {
+  border: 0.25mm solid var(--ink);
+  padding: 1.4mm 1.4mm 1.7mm;
+  text-align: center;
+}
+.hk-mini-head {
+  height: 5.3mm;
+  padding-left: 0.4mm;
+  border-bottom: 0.2mm solid var(--ink);
+  font-size: 2.3mm;
+  font-weight: 500;
+  line-height: 4.6mm;
+  text-align: left;
+}
+.hk-mini-head b {
+  font: 700 3.4mm/4.6mm var(--jp);
+}
+.hk-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: 4.3mm;
+  padding-top: 1.1mm;
+  font-size: 2.7mm;
+  font-weight: 600;
+  line-height: 4.3mm;
+}
+.hk-mini-grid span {
+  position: relative;
+}
+.hk-mini-grid i {
+  position: relative;
+  font-style: normal;
+  display: block;
+}
+.hk-mini-grid svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4.2mm;
+  height: 4.2mm;
+  transform: translate(-50%, -50%);
+}
+.hk-mini-grid .hk-mini-blank {
+  padding-top: 0.5mm;
+  font-size: 3.2mm;
+}
+.hk-left-foot .hk-mini-six .hk-mini-grid {
+  grid-auto-rows: 3.8mm;
+  line-height: 3.8mm;
+}
+.hk-left-foot .hk-mini-six svg {
+  width: 3.8mm;
+  height: 3.8mm;
+}
+.hk-mini-today i {
+  color: #fff;
+}
+.hk-mini-grid .hk-mini-dow {
+  font-size: 2.2mm;
+}
+
+.hk-sign {
+  display: flex;
+  align-items: center;
+  gap: 2.6mm;
+  height: 11mm;
+  margin-top: 3.6mm;
+}
+.hk-sign-box {
+  flex: none;
+  width: 11mm;
+  height: 11mm;
+  position: relative;
+  font: 900 7mm/10.8mm var(--jp);
+  text-align: center;
+}
+.hk-sign .hk-label {
+  font-size: 2mm;
+}
+.hk-sign-en {
+  font-size: 4mm;
+  font-weight: 700;
+  line-height: 4.5mm;
+  white-space: nowrap;
+}
+.hk-sign-jp {
+  font: 500 2.2mm/3mm var(--jp);
+  white-space: nowrap;
+}
+
+/* Info band */
+.hk-band {
+  flex: none;
+  display: flex;
+  height: 29.5mm;
+  padding: 2.4mm 0 1.4mm;
+  position: relative;
+}
+.hk-stats {
+  flex: none;
+  width: 92mm;
+  border-right: 0.25mm solid var(--ink);
+}
+.hk-stat-row {
+  display: flex;
+  gap: 1.1mm;
+}
+.hk-stat {
+  width: 16.3mm;
+  text-align: center;
+}
+.hk-stat-label {
+  margin: 0 -1mm 1mm;
+  font-size: 2mm;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 3mm;
+  white-space: nowrap;
+}
+.hk-stat-label b {
+  font: 700 2.1mm/3mm var(--jp);
+  letter-spacing: 0;
+}
+.hk-stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 14mm;
+  position: relative;
+}
+.hk-stat-box small {
+  font-size: 2.5mm;
+  font-weight: 600;
+  line-height: 3.2mm;
+}
+.hk-stat-box strong {
+  font-size: 4mm;
+  font-weight: 700;
+  line-height: 4.8mm;
+  white-space: nowrap;
+}
+.hk-moon {
+  width: 8mm;
+  margin-bottom: 0.3mm;
+}
+.hk-sun {
+  width: 8.6mm;
+  margin-bottom: 1mm;
+}
+.hk-caption {
+  width: 89mm;
+  margin-top: 1.3mm;
+  overflow: hidden;
+  font-size: 1.85mm;
+  line-height: 2.4mm;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hk-rokuyo-label {
+  align-self: center;
+  margin: 0 2mm 0 2.6mm;
+  writing-mode: vertical-rl;
+  font: 700 2.6mm/3mm var(--jp);
+  letter-spacing: 0.1em;
+}
+.hk-rokuyo {
+  flex: none;
+  align-self: center;
+  width: 18mm;
+  height: 22mm;
+  position: relative;
+  padding: 2mm 4.3mm;
+  font: 900 9.4mm/9mm var(--jp);
+  word-break: break-all;
+}
+.hk-luck {
+  flex: 1;
+  min-width: 0;
+  padding-left: 3mm;
+  display: flex;
+  flex-direction: column;
+}
+.hk-luck-title {
+  font-size: 3.8mm;
+  font-weight: 700;
+  line-height: 4.5mm;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.hk-luck-en {
+  font-size: 2.55mm;
+  line-height: 3.1mm;
+}
+.hk-luck-jp {
+  margin: 0.6mm 0 0;
+  font: 500 2.3mm/3mm var(--jp);
+}
+.hk-term {
+  display: -webkit-box;
+  overflow: hidden;
+  padding-top: 0.8mm;
+  border-top: 0.2mm solid var(--grey);
+  font-size: 2.35mm;
+  line-height: 2.9mm;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-top: auto;
+}
+
+/* Words for today */
+.hk-words {
+  flex: none;
+  min-height: 22mm;
+  padding: 2.2mm 0 1.6mm;
+  text-align: center;
+}
+.hk-words-label {
+  font-size: 2.2mm;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.hk-words-jp {
+  margin-top: 1mm;
+  overflow: hidden;
+  font: 500 4.2mm/5.8mm var(--mincho);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hk-words-en {
+  display: -webkit-box;
+  overflow: hidden;
+  font: italic 400 4.6mm/5.8mm 'Source Serif 4', serif;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.hk-words-credit {
+  margin-top: 0.4mm;
+  color: var(--grey);
+  font-size: 2.5mm;
+}
+.hk-note {
+  margin-top: 1mm;
+  font-size: 2.8mm;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Memo */
+.hk-memo {
+  flex: 1 1 0;
+  min-height: 34mm;
+  display: flex;
+  flex-direction: column;
+  padding: 0 4.5mm 4mm;
+  border: 0.3mm solid var(--ink);
+}
+.hk-memo-head {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 10mm;
+  font-size: 2.1mm;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.hk-memo-head b {
+  font-size: 2.6mm;
+  font-weight: 800;
+}
+.hk-memo-lines {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.hk-memo-lines div {
+  height: 7.5mm;
+  border-bottom: 0.2mm solid #c4c4c4;
+}
+
+/* Cover */
+.hk-cover-title {
+  width: 42mm;
+  padding: 3.6mm 11mm;
+  position: relative;
+  font: 900 20mm/20.6mm var(--jp);
+  word-break: break-all;
+}
+.hk-cover-count {
+  position: absolute;
+  top: 23%;
+  left: 55.5mm;
+  width: 108mm;
+  height: 74mm;
+}
+.hk-cover-foot {
+  position: absolute;
+  right: 10mm;
+  bottom: 12.8%;
+  left: 10mm;
+  text-align: center;
+}
+.hk-cover-year {
+  height: 30mm;
+  margin-bottom: 8mm;
+}
+.hk-cover-name {
+  padding: 3.4mm 0;
+  position: relative;
+  font-size: 5.4mm;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 5mm;
+}
+.hk-cover-features {
+  margin-top: 2.4mm;
+  font-size: 3.4mm;
+}
+.hk-cover-tear {
+  position: absolute;
+  right: 0;
+  bottom: 4%;
+  left: 0;
+  font-size: 2.4mm;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-align: center;
+}

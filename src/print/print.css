@@ -1,0 +1,36 @@
+.print-sheet {
+  position: relative;
+  display: grid;
+  margin: 24px auto;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.print-slot {
+  position: relative;
+  overflow: hidden;
+}
+
+.print-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.print-tick {
+  position: absolute;
+  background: #8a8a8a;
+}
+
+@media print {
+  body {
+    margin: 0;
+  }
+
+  .print-sheet {
+    margin: 0;
+    box-shadow: none;
+  }
+}

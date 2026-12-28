@@ -1,0 +1,67 @@
+import { TOKYO } from '../defaults'
+import type { City } from '../types'
+
+export const CITIES: City[] = [
+  TOKYO,
+  { name: 'Yokohama', lat: 35.4437, lon: 139.638, tz: 'Asia/Tokyo' },
+  { name: 'Osaka', lat: 34.6937, lon: 135.5023, tz: 'Asia/Tokyo' },
+  { name: 'Kyoto', lat: 35.0116, lon: 135.7681, tz: 'Asia/Tokyo' },
+  { name: 'Nagoya', lat: 35.1815, lon: 136.9066, tz: 'Asia/Tokyo' },
+  { name: 'Sapporo', lat: 43.0618, lon: 141.3545, tz: 'Asia/Tokyo' },
+  { name: 'Sendai', lat: 38.2682, lon: 140.8694, tz: 'Asia/Tokyo' },
+  { name: 'Kanazawa', lat: 36.5613, lon: 136.6562, tz: 'Asia/Tokyo' },
+  { name: 'Hiroshima', lat: 34.3853, lon: 132.4553, tz: 'Asia/Tokyo' },
+  { name: 'Fukuoka', lat: 33.5904, lon: 130.4017, tz: 'Asia/Tokyo' },
+  { name: 'Kagoshima', lat: 31.5966, lon: 130.5571, tz: 'Asia/Tokyo' },
+  { name: 'Naha', lat: 26.2124, lon: 127.6809, tz: 'Asia/Tokyo' },
+
+  { name: 'Delhi', lat: 28.6139, lon: 77.209, tz: 'Asia/Kolkata' },
+  { name: 'Mumbai', lat: 19.076, lon: 72.8777, tz: 'Asia/Kolkata' },
+  { name: 'Bengaluru', lat: 12.9716, lon: 77.5946, tz: 'Asia/Kolkata' },
+  { name: 'Chennai', lat: 13.0827, lon: 80.2707, tz: 'Asia/Kolkata' },
+  { name: 'Hyderabad', lat: 17.385, lon: 78.4867, tz: 'Asia/Kolkata' },
+  { name: 'Kolkata', lat: 22.5726, lon: 88.3639, tz: 'Asia/Kolkata' },
+
+  { name: 'Seoul', lat: 37.5665, lon: 126.978, tz: 'Asia/Seoul' },
+  { name: 'Beijing', lat: 39.9042, lon: 116.4074, tz: 'Asia/Shanghai' },
+  { name: 'Shanghai', lat: 31.2304, lon: 121.4737, tz: 'Asia/Shanghai' },
+  { name: 'Hong Kong', lat: 22.3193, lon: 114.1694, tz: 'Asia/Hong_Kong' },
+  { name: 'Taipei', lat: 25.033, lon: 121.5654, tz: 'Asia/Taipei' },
+  { name: 'Manila', lat: 14.5995, lon: 120.9842, tz: 'Asia/Manila' },
+  { name: 'Bangkok', lat: 13.7563, lon: 100.5018, tz: 'Asia/Bangkok' },
+  { name: 'Singapore', lat: 1.3521, lon: 103.8198, tz: 'Asia/Singapore' },
+  { name: 'Jakarta', lat: -6.2088, lon: 106.8456, tz: 'Asia/Jakarta' },
+  { name: 'Dubai', lat: 25.2048, lon: 55.2708, tz: 'Asia/Dubai' },
+
+  { name: 'London', lat: 51.5074, lon: -0.1278, tz: 'Europe/London' },
+  { name: 'Paris', lat: 48.8566, lon: 2.3522, tz: 'Europe/Paris' },
+  { name: 'Amsterdam', lat: 52.3676, lon: 4.9041, tz: 'Europe/Amsterdam' },
+  { name: 'Berlin', lat: 52.52, lon: 13.405, tz: 'Europe/Berlin' },
+  { name: 'Madrid', lat: 40.4168, lon: -3.7038, tz: 'Europe/Madrid' },
+  { name: 'Rome', lat: 41.9028, lon: 12.4964, tz: 'Europe/Rome' },
+  { name: 'Stockholm', lat: 59.3293, lon: 18.0686, tz: 'Europe/Stockholm' },
+  { name: 'Istanbul', lat: 41.0082, lon: 28.9784, tz: 'Europe/Istanbul' },
+  { name: 'Moscow', lat: 55.7558, lon: 37.6173, tz: 'Europe/Moscow' },
+
+  { name: 'Cairo', lat: 30.0444, lon: 31.2357, tz: 'Africa/Cairo' },
+  { name: 'Lagos', lat: 6.5244, lon: 3.3792, tz: 'Africa/Lagos' },
+  { name: 'Nairobi', lat: -1.2921, lon: 36.8219, tz: 'Africa/Nairobi' },
+  { name: 'Cape Town', lat: -33.9249, lon: 18.4241, tz: 'Africa/Johannesburg' },
+
+  { name: 'New York', lat: 40.7128, lon: -74.006, tz: 'America/New_York' },
+  { name: 'Toronto', lat: 43.6532, lon: -79.3832, tz: 'America/Toronto' },
+  { name: 'Chicago', lat: 41.8781, lon: -87.6298, tz: 'America/Chicago' },
+  { name: 'Mexico City', lat: 19.4326, lon: -99.1332, tz: 'America/Mexico_City' },
+  { name: 'Los Angeles', lat: 34.0522, lon: -118.2437, tz: 'America/Los_Angeles' },
+  { name: 'Vancouver', lat: 49.2827, lon: -123.1207, tz: 'America/Vancouver' },
+  { name: 'Honolulu', lat: 21.3069, lon: -157.8583, tz: 'Pacific/Honolulu' },
+
+  { name: 'Bogotá', lat: 4.711, lon: -74.0721, tz: 'America/Bogota' },
+  { name: 'Lima', lat: -12.0464, lon: -77.0428, tz: 'America/Lima' },
+  { name: 'São Paulo', lat: -23.5505, lon: -46.6333, tz: 'America/Sao_Paulo' },
+  { name: 'Buenos Aires', lat: -34.6037, lon: -58.3816, tz: 'America/Argentina/Buenos_Aires' },
+
+  { name: 'Sydney', lat: -33.8688, lon: 151.2093, tz: 'Australia/Sydney' },
+  { name: 'Melbourne', lat: -37.8136, lon: 144.9631, tz: 'Australia/Melbourne' },
+  { name: 'Auckland', lat: -36.8509, lon: 174.7645, tz: 'Pacific/Auckland' },
+]

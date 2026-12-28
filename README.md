@@ -1,0 +1,26 @@
+# Himekuri Calendar Builder
+
+Design a Japanese daily tear-off calendar (日めくり) in the browser and print it, or save it as a PDF. Everything runs locally: dates, holidays, moon phases, rokuyō, solar terms and sunrise times are computed in the page.
+
+## Run
+
+```sh
+npm install
+npm run dev
+```
+
+`npm run build` writes a static site to `dist/`. `npm test` runs the tests.
+
+## Make a calendar
+
+1. Set the year or date range, paper, accent colour and city on the left.
+2. Browse days with the arrows. Edit a day's text or add events on the right.
+3. Press **Export PDF** and, in the print dialog, choose *Save as PDF*, margins *None*, scale *100%*. Chrome or Edge is recommended.
+
+Your work is saved in the browser. Use **Export JSON** for a backup or to move it to another computer.
+
+## Print and bind
+
+Print single-sided at 100%. With 2 or 4 pages per sheet, cut the whole stack along the edge marks, then place the piles on top of each other: left to right, top row first. The days are then in order. Clip or staple along the top strip, above the dotted line.
+
+Supported dates are 2020 to 2050.
