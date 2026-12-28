@@ -1,0 +1,92 @@
+.stack-scene {
+  display: block;
+  width: 100%;
+  font-family: Archivo, sans-serif;
+}
+
+.stack-live {
+  font-size: 13px;
+}
+
+.stack-live .stack-scene {
+  border: 1px solid #cfc6b4;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.stack-live .stack-pile {
+  transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.stack-live .stack-scissors {
+  transition: transform 0.9s ease-in-out, opacity 0.15s;
+}
+
+.stack-live .stack-sheet,
+.stack-live .stack-cuts,
+.stack-live .stack-done {
+  transition: opacity 0.3s;
+}
+
+.ed-panel .stack-live button {
+  margin-top: 6px;
+  padding: 2px 10px;
+  font-size: 12px;
+}
+
+.stack-live ol {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.stack-live li {
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.stack-live .stack-current {
+  background: #f3dcc8;
+}
+
+.stack-guide {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 14mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6mm;
+  color: #1a1a1a;
+  font: 500 4mm/1.4 Archivo, sans-serif;
+  text-align: center;
+}
+
+.stack-guide h2,
+.stack-guide p,
+.stack-guide ol {
+  margin: 0;
+  padding: 0;
+}
+
+.stack-guide h2 {
+  font-size: 8mm;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.stack-guide ol {
+  display: grid;
+  gap: 8mm 6mm;
+  list-style: none;
+}
+
+.stack-guide li span {
+  display: block;
+  margin-top: 2mm;
+  text-wrap: balance;
+}
+
+.stack-guide li b {
+  font-weight: 800;
+}

@@ -127,31 +127,6 @@ button.ed-primary:focus-visible {
   align-items: center;
 }
 
-.ed-stacking {
-  font-size: 13px;
-}
-
-.ed-stacking ol {
-  margin: 8px 0;
-  padding-left: 18px;
-}
-
-.ed-piles {
-  display: grid;
-  grid-template-columns: repeat(2, 28px);
-  width: max-content;
-  border: 1px solid #1a1a1a;
-  background: #fff;
-}
-
-.ed-piles span {
-  height: 38px;
-  outline: 1px dashed #8a8a8a;
-  font-weight: 700;
-  line-height: 38px;
-  text-align: center;
-}
-
 .ed-panel .ed-error {
   color: #b0002d;
   font-weight: 700;

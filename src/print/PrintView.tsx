@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, type ReactNode } from 'react'
 import { getTemplate } from '../templates'
 import type { DayData, Project } from '../types'
 import { PAGE_WIDTH_MM, sheetLayout, stackOrder } from './layout'
+import { StackingGuide } from './Stacking'
 import './print.css'
 
 const TICK_MM = 5
@@ -49,6 +50,7 @@ export function PrintView({ project, days, onDone }: { project: Project; days: D
     ...days.map((day) => <DailyPage key={day.iso} day={day} settings={settings} />),
   ]
   const sheets = stackOrder(pages.length, settings.perSheet)
+  const sheetSize = { width: `${layout.sheetW}mm`, height: `${layout.sheetH - PAGE_ROUNDING_MM}mm` }
   const finish = useEffectEvent(onDone)
 
   useEffect(() => {
@@ -71,13 +73,17 @@ export function PrintView({ project, days, onDone }: { project: Project; days: D
   return (
     <>
       <style>{`@page { size: ${layout.sheetW}mm ${layout.sheetH}mm; margin: 0 }`}</style>
+      {settings.perSheet > 1 && (
+        <div className="print-sheet" style={{ ...sheetSize, breakAfter: 'page' }}>
+          <StackingGuide perSheet={settings.perSheet} />
+        </div>
+      )}
       {sheets.map((sheet, s) => (
         <div
           key={s}
           className="print-sheet"
           style={{
-            width: `${layout.sheetW}mm`,
-            height: `${layout.sheetH - PAGE_ROUNDING_MM}mm`,
+            ...sheetSize,
             breakAfter: s < sheets.length - 1 ? 'page' : 'auto',
           }}
         >
