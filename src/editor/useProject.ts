@@ -26,5 +26,14 @@ export function useProject(): [Project, (update: (p: Project) => Project) => voi
     }
   }, [project])
 
+  // Pick up edits made in another tab instead of overwriting them.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === KEY) setProject(loadProject())
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+
   return [project, setProject]
 }

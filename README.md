@@ -23,4 +23,4 @@ Your work is saved in the browser. Use **Export JSON** for a backup or to move i
 
 Print single-sided at 100%. With 2 or 4 pages per sheet, cut the whole stack along the edge marks, then place the piles on top of each other: left to right, top row first. The days are then in order. Clip or staple along the top strip, above the dotted line.
 
-Supported dates are 2020 to 2050.
+Supported dates are 2020 to 2049.

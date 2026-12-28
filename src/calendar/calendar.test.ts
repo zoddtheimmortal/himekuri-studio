@@ -91,6 +91,7 @@ it('applies events and overrides', () => {
   const p = defaultProject()
   p.events = [
     { id: 'a', date: '1990-05-19', yearly: true, label: 'Birthday' },
+    { id: 'c', date: '2027-05-19', yearly: false, label: ' ' },
     { id: 'b', date: '2026-05-19', yearly: false, label: 'Other year' },
   ]
   p.overrides['2027-05-19'] = { en: 'Mine', note: 'Dentist' }

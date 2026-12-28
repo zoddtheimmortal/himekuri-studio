@@ -49,7 +49,8 @@ export function buildDay(iso: string, project: Project, proverbs: { jp: string; 
     holiday: holiday ? { jp: holiday.name, en: holiday.name_en } : null,
     events: project.events
       .filter((e) => (e.yearly ? e.date.slice(5) === monthDay : e.date === iso))
-      .map((e) => e.label),
+      .map((e) => e.label.trim())
+      .filter(Boolean),
     thisMonth: miniMonth(year, month, iso),
     nextMonth: miniMonth(year, month + 1, iso),
     sign: daySign(n),
