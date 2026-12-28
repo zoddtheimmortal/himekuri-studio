@@ -81,3 +81,7 @@ npm run dev
 `npm run build` writes a static site to `dist/`. `npm test` runs the tests.
 
 To add a theme, create a folder in `src/templates/` that exports a `Template` and list it in `src/templates/index.ts`.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The bundled fonts keep their own licence, the [SIL Open Font License 1.1](https://openfontlicense.org).
