@@ -6,6 +6,8 @@ import './print.css'
 
 const TICK_MM = 5
 const TICK_THICKNESS_MM = 0.2
+// Browsers round the paper height down, and a sheet even slightly taller spills onto the next page.
+const PAGE_ROUNDING_MM = 0.2
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
 
@@ -75,21 +77,28 @@ export function PrintView({ project, days, onDone }: { project: Project; days: D
           className="print-sheet"
           style={{
             width: `${layout.sheetW}mm`,
-            height: `${layout.sheetH}mm`,
-            gridTemplateColumns: `repeat(${layout.cols}, ${layout.slotW}mm)`,
-            gridTemplateRows: `repeat(${layout.rows}, ${layout.slotH}mm)`,
+            height: `${layout.sheetH - PAGE_ROUNDING_MM}mm`,
             breakAfter: s < sheets.length - 1 ? 'page' : 'auto',
           }}
         >
           {sheet.map((page, k) => (
-            <div key={k} className="print-slot" style={{ width: `${layout.slotW}mm`, height: `${layout.slotH}mm` }}>
+            <div
+              key={k}
+              className="print-slot"
+              style={{
+                left: `${(k % layout.cols) * layout.slotW}mm`,
+                top: `${Math.floor(k / layout.cols) * layout.slotH}mm`,
+                width: `${layout.slotW}mm`,
+                height: `${layout.slotH}mm`,
+              }}
+            >
               {page !== null && (
                 <div
                   className="print-page"
                   style={{
                     width: `${PAGE_WIDTH_MM}mm`,
                     height: `${layout.pageH}mm`,
-                    zoom: layout.scale,
+                    transform: `scale(${layout.scale})`,
                   }}
                 >
                   {pages[page]}
