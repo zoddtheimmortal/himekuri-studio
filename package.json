@@ -1,0 +1,35 @@
+{
+  "name": "himekuri-calendar",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/abril-fatface": "^6.0.0",
+    "@fontsource/archivo": "^6.0.1",
+    "@fontsource/noto-sans-jp": "^6.0.0",
+    "@fontsource/noto-serif-jp": "^6.0.0",
+    "@fontsource/source-serif-4": "^6.0.1",
+    "@holiday-jp/holiday_jp": "^2.5.2",
+    "astronomy-engine": "^2.1.19",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "suncalc": "^2.1.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^3.2.7"
+  }
+}
