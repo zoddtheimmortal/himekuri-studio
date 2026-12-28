@@ -11,9 +11,22 @@ npm run dev
 
 `npm run build` writes a static site to `dist/`. `npm test` runs the tests.
 
+## Themes
+
+| Theme | Style |
+|---|---|
+| Himekuri | The classic: large red numeral, full almanac details and a memo box |
+| Shōwa Retro | Heavy letterpress boxes; red Sundays and holidays, blue Saturdays |
+| Swiss Minimal | Huge cropped numeral and lots of white space |
+| Sumi Ink | Vertical brush lettering with a red seal |
+| Moonlight | Each night's moon on a dark sky; uses a lot of ink |
+| Wagara | A different traditional pattern every month |
+
+To add one, create a folder in `src/templates/` that exports a `Template` and list it in `src/templates/index.ts`.
+
 ## Make a calendar
 
-1. Set the year or date range, paper, accent colour and city on the left.
+1. Pick a theme, then set the year or date range, paper, accent colour and city on the left.
 2. Browse days with the arrows. Edit a day's text or add events on the right.
 3. Press **Export PDF** and, in the print dialog, choose *Save as PDF*, margins *None*, scale *100%*. Chrome or Edge is recommended.
 

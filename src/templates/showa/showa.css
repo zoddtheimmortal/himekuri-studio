@@ -1,0 +1,466 @@
+.showa-page {
+  --ink: #191714;
+  --red: #c8161d;
+  --blue: #1b4c9b;
+  /* White on dark accents, black on light ones */
+  --on-day: oklch(from var(--day) clamp(0, (0.74 - l) * 1000, 1) 0 0);
+  --dela: 'Dela Gothic One', 'Noto Sans JP', sans-serif;
+  --mincho: 'Kaisei Tokumin', 'Noto Serif JP', serif;
+  width: 210mm;
+  height: 100%;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0 8.8mm 8.8mm;
+  background: #fff;
+  color: var(--ink);
+  font: 700 2.6mm/1.25 'Noto Sans JP', sans-serif;
+  text-align: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.showa-page * {
+  box-sizing: border-box;
+}
+.showa-page b {
+  display: block;
+  font-family: var(--dela);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.showa-page svg {
+  overflow: visible;
+}
+.showa-red {
+  color: var(--red);
+}
+.showa-blue {
+  color: var(--blue);
+}
+
+.showa-tear {
+  flex: none;
+  height: 23.8mm;
+  padding-top: 15.2mm;
+  font-size: 2.2mm;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+.showa-tear svg {
+  display: block;
+  width: 100%;
+  height: 1mm;
+  margin-top: 0.8mm;
+  stroke: var(--ink);
+  stroke-width: 0.3mm;
+  stroke-dasharray: 0.3mm 1.2mm;
+}
+
+/* Grid */
+.showa-frame {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2mm;
+}
+.showa-frame-line,
+.showa-rule {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.5mm;
+}
+.showa-frame-line {
+  stroke-width: 1.6mm;
+}
+.showa-row {
+  flex: none;
+  display: flex;
+}
+.showa-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+.showa-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.showa-label {
+  font-size: 2.4mm;
+  line-height: 3mm;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.showa-label strong {
+  font-size: 2.8mm;
+  font-weight: 900;
+}
+.showa-heading {
+  font-family: var(--dela);
+  font-weight: 400;
+}
+.showa-fit {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+.showa-numeral {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--day);
+  font-family: var(--dela);
+  font-weight: 400;
+}
+
+/* Year and month */
+.showa-head {
+  height: 20mm;
+}
+.showa-head .showa-side {
+  flex: 0 0 47mm;
+  padding-top: 3.2mm;
+  letter-spacing: 0.08em;
+}
+.showa-side b {
+  font-size: 7.6mm;
+  line-height: 9.4mm;
+  letter-spacing: 0;
+}
+.showa-month {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3mm;
+}
+.showa-month b {
+  font-size: 14.5mm;
+  line-height: 1;
+}
+.showa-month svg:not(.showa-rule) {
+  width: 9.5mm;
+  fill: var(--ink);
+  font-family: var(--dela);
+  font-weight: 400;
+}
+.showa-month text {
+  fill: #fff;
+}
+.showa-month span {
+  font: 400 4mm/1 var(--dela);
+}
+
+/* Numeral and side columns */
+.showa-main {
+  flex: 1 1 97mm;
+  min-height: 0;
+  max-height: 124mm;
+}
+.showa-main > .showa-column,
+.showa-main > .showa-saying,
+.showa-main > .showa-vertical {
+  flex: 0 0 26mm;
+}
+.showa-main > .showa-column .showa-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 1mm 0;
+}
+.showa-main .showa-column .showa-cell > b {
+  font-size: 10.5mm;
+  line-height: 1.1;
+}
+.showa-main .showa-column .showa-cell > .showa-lunar {
+  font-size: 6.8mm;
+  line-height: 1.15;
+}
+.showa-day {
+  padding: 5mm;
+}
+.showa-saying {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 2mm;
+}
+.showa-saying .showa-fit {
+  max-height: 80mm;
+  margin: auto;
+  text-align: start;
+  writing-mode: vertical-rl;
+  font-family: var(--mincho);
+}
+
+/* Weekday */
+.showa-weekday {
+  height: 21mm;
+}
+.showa-band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9mm;
+  color: var(--on-day);
+}
+.showa-band .showa-rule {
+  fill: var(--day);
+}
+.showa-band b,
+.showa-band span {
+  position: relative;
+  font: 400 15mm/1 var(--dela);
+}
+.showa-band span {
+  font-size: 9.5mm;
+}
+.showa-weekday-short .showa-band {
+  flex: 0 0 113mm;
+  gap: 5mm;
+}
+.showa-weekday-short .showa-band b {
+  font-size: 13.5mm;
+}
+.showa-weekday-short .showa-band span {
+  font-size: 6.6mm;
+}
+.showa-special {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5mm;
+  font-size: 2.8mm;
+}
+.showa-special .showa-heading {
+  color: var(--day);
+  line-height: 1.2;
+}
+.showa-special-caption {
+  letter-spacing: 0.3em;
+}
+.showa-flags {
+  flex: none;
+  width: 19mm;
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+.showa-flags circle {
+  fill: var(--red);
+  stroke: none;
+}
+
+/* Sky */
+.showa-sky {
+  height: 16mm;
+}
+.showa-sky .showa-cell {
+  padding-top: 2.2mm;
+}
+.showa-sky .showa-cell > b {
+  font-size: 6.6mm;
+  line-height: 9.6mm;
+}
+.showa-sky .showa-term,
+.showa-sky .showa-moon {
+  display: flex;
+  align-items: center;
+  gap: 2.2mm;
+  padding: 0 2.5mm;
+  text-align: left;
+  line-height: 3.5mm;
+  white-space: nowrap;
+}
+.showa-sky .showa-term {
+  flex: 0 0 48mm;
+}
+.showa-sky .showa-moon {
+  flex: 0 0 41mm;
+}
+.showa-moon svg:not(.showa-rule) {
+  width: 11mm;
+  fill: #fff;
+}
+.showa-moon circle {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+/* Months and words */
+.showa-months {
+  height: 44mm;
+}
+.showa-months > .showa-mini {
+  flex: 0 0 47mm;
+}
+.showa-mini {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6mm 2mm;
+}
+.showa-mini-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 1mm;
+  letter-spacing: 0.06em;
+}
+.showa-mini-head b {
+  font-size: 4.6mm;
+  letter-spacing: 0;
+}
+.showa-mini-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: 1fr;
+  align-items: center;
+  font-size: 3mm;
+  font-weight: 900;
+}
+.showa-mini-grid b {
+  font: 900 2.7mm/1 'Noto Sans JP', sans-serif;
+}
+.showa-mini-grid span {
+  position: relative;
+  line-height: 4.4mm;
+}
+.showa-mini-grid i {
+  position: relative;
+  font-style: normal;
+}
+.showa-mini-grid svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--day);
+}
+.showa-today {
+  color: var(--on-day);
+}
+.showa-words {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.8mm 4mm;
+}
+.showa-words .showa-fit {
+  margin: auto;
+  font-family: var(--mincho);
+}
+.showa-words span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.showa-luck {
+  flex: 0 0 18mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 3.5mm;
+  text-wrap: balance;
+}
+.showa-luck b {
+  font-size: 3.4mm;
+  line-height: 4.4mm;
+}
+
+/* Events, note and memo */
+.showa-crowded {
+  flex-direction: row;
+}
+.showa-foot {
+  flex: 1 1 37mm;
+  min-height: 0;
+}
+.showa-events {
+  display: flex;
+  flex-direction: column;
+  padding: 2mm 3mm 2mm 5mm;
+  text-align: left;
+}
+.showa-events .showa-fit {
+  margin: auto 0;
+}
+.showa-events .showa-heading {
+  color: var(--day);
+}
+.showa-memo {
+  display: flex;
+  flex-direction: column;
+  padding: 2mm 5mm 1mm;
+  text-align: left;
+}
+.showa-page .showa-lines {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  stroke: #9b9690;
+  stroke-width: 0.2mm;
+}
+
+/* Cover */
+.showa-main > .showa-vertical {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  font: 400 16mm/1 var(--dela);
+  letter-spacing: 0.25em;
+}
+.showa-cover {
+  flex: 3 1 105mm;
+  max-height: 150mm;
+}
+.showa-years {
+  display: flex;
+  flex-direction: column;
+  gap: 5mm;
+}
+.showa-years .showa-numeral {
+  flex: 1;
+  min-height: 0;
+}
+.showa-week {
+  height: 20mm;
+  font: 400 11mm/20mm var(--dela);
+}
+.showa-year {
+  height: 21mm;
+  font-size: 4.4mm;
+}
+.showa-year b {
+  padding-top: 2.6mm;
+  font-size: 6.6mm;
+}
+.showa-imprint {
+  flex: 1.6 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2mm;
+}
+.showa-imprint b {
+  font-size: 5.6mm;
+  line-height: 1.25;
+}

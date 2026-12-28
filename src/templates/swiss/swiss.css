@@ -1,0 +1,148 @@
+.swiss-page {
+  --ink: #111;
+  width: 210mm;
+  height: 100%;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0 10mm;
+  background: #fff;
+  color: var(--ink);
+  font: 600 4.8mm/5.8mm 'Inter Tight', 'Noto Sans JP', sans-serif;
+  letter-spacing: -0.01em;
+  text-align: left;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.swiss-page * {
+  box-sizing: border-box;
+}
+.swiss-page svg {
+  display: block;
+  overflow: visible;
+}
+.swiss-page [lang='ja'] {
+  letter-spacing: 0;
+  word-break: auto-phrase;
+}
+
+/* Four columns: English hangs from the first, Japanese from the third. */
+.swiss-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 5mm;
+  position: relative;
+}
+.swiss-row > div,
+.swiss-row > ul {
+  grid-column: span 2;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.swiss-large {
+  flex: none;
+  font-size: 12mm;
+  line-height: 12.6mm;
+  letter-spacing: -0.035em;
+}
+.swiss-large [lang='ja'] {
+  font-weight: 700;
+  font-size: 11mm;
+  letter-spacing: -0.02em;
+}
+.swiss-small,
+.swiss-facts p {
+  font-size: 2.9mm;
+  font-weight: 500;
+  line-height: 4mm;
+  letter-spacing: 0;
+}
+
+.swiss-tear {
+  flex: none;
+  height: 20mm;
+  margin-bottom: 6mm;
+  padding-top: 15.6mm;
+  position: relative;
+  font-size: 2mm;
+  font-weight: 500;
+  line-height: 2.4mm;
+  letter-spacing: 0;
+}
+.swiss-dots,
+.swiss-rule {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  stroke: var(--ink);
+}
+.swiss-dots {
+  bottom: 0;
+  stroke-width: 0.35mm;
+  stroke-dasharray: 0 1.25mm;
+  stroke-linecap: round;
+}
+.swiss-rule {
+  top: 0;
+  stroke-width: 0.25mm;
+}
+
+.swiss-today {
+  flex: 1 0 auto;
+  padding-top: 5mm;
+}
+.swiss-today .swiss-row {
+  padding: 2.4mm 0;
+}
+.swiss-today ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swiss-words {
+  flex: none;
+  min-height: 24mm;
+  padding-top: 2.4mm;
+}
+.swiss-facts {
+  flex: none;
+  min-height: 27mm;
+  margin-bottom: 9mm;
+  padding-top: 2.4mm;
+}
+.swiss-facts > div {
+  grid-column: span 1;
+}
+.swiss-facts p {
+  margin: 0.6mm 0 0;
+}
+.swiss-moon {
+  width: 24mm;
+}
+.swiss-clamp {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.swiss-small.swiss-clamp {
+  -webkit-line-clamp: 4;
+}
+
+/* On a day with a great many events the numeral shrinks to make room. */
+.swiss-numeral {
+  flex: 0 1 auto;
+  min-height: 0;
+  width: 190mm;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.swiss-cover .swiss-numeral {
+  flex: 1;
+  margin-top: 8mm;
+}

@@ -1,0 +1,302 @@
+.ml-page {
+  --sky: #0b1026;
+  --haze: #5b73b8;
+  --text: #eef0f7;
+  --dim: #b3bad3;
+  /* Accents too dark to show against the sky are lightened; the rest are used as picked. */
+  --moon: oklch(from var(--accent) max(l, 0.64) c h);
+  --glow: oklch(from var(--accent) max(l, 0.8) c h);
+  --serif: 'Source Serif 4', 'Kaisei Tokumin', 'Noto Serif JP', serif;
+  --jp: 'Kaisei Tokumin', 'Noto Serif JP', serif;
+  width: 210mm;
+  height: 100%;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0 12mm 10mm;
+  color: var(--text);
+  font: 500 3mm/1.35 var(--serif);
+  text-align: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.ml-page * {
+  box-sizing: border-box;
+}
+.ml-page b {
+  font-family: var(--jp);
+  font-weight: 700;
+}
+.ml-sky {
+  position: absolute;
+  inset: -1mm;
+  width: calc(100% + 2mm);
+  height: calc(100% + 2mm);
+  fill: var(--sky);
+}
+.ml-page section,
+.ml-tear {
+  position: relative;
+}
+
+.ml-tear {
+  flex: none;
+  z-index: 1;
+  height: 20mm;
+  padding-top: 14.6mm;
+  color: var(--dim);
+  font-size: 2.2mm;
+  letter-spacing: 0.12em;
+  line-height: 3mm;
+}
+.ml-tear svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1mm;
+  stroke: var(--dim);
+  stroke-width: 0.35mm;
+  stroke-dasharray: 0 1.6mm;
+  stroke-linecap: round;
+}
+
+/* Moon */
+.ml-hero {
+  flex: 1 1 0;
+  min-height: 60mm;
+  margin-top: 6mm;
+}
+.ml-night {
+  position: absolute;
+  inset: 0;
+  width: 176mm;
+  height: 100%;
+  margin: 0 auto;
+  overflow: visible;
+}
+.ml-halo {
+  stop-color: color-mix(in oklab, var(--sky), var(--haze) var(--halo));
+}
+.ml-halo-end {
+  stop-color: var(--sky);
+}
+.ml-stars {
+  stroke: var(--text);
+  stroke-linecap: round;
+}
+.ml-shade {
+  fill: color-mix(in oklab, var(--sky), var(--haze) 38%);
+}
+.ml-lit {
+  fill: var(--moon);
+}
+.ml-seas {
+  fill: #000;
+  opacity: 0.1;
+}
+.ml-crater {
+  fill: #fff;
+  opacity: 0.12;
+}
+.ml-cover .ml-crater {
+  display: none;
+}
+.ml-phase {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  color: var(--dim);
+  font-size: 3.4mm;
+  text-align: left;
+}
+.ml-phase-right {
+  right: 0;
+  left: auto;
+  text-align: right;
+}
+.ml-phase b {
+  display: block;
+  color: var(--glow);
+  font-size: 5.6mm;
+  line-height: 7.4mm;
+}
+
+/* Date */
+.ml-below {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 112mm;
+  padding-top: 5mm;
+}
+.ml-date {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 7mm;
+  color: var(--dim);
+  font-size: 3.2mm;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.ml-date b {
+  display: block;
+  color: var(--text);
+  font-size: 7mm;
+  line-height: 9mm;
+  letter-spacing: 0;
+  padding-right: 0.45mm;
+}
+.ml-month {
+  margin-right: -0.14em;
+  text-align: right;
+}
+.ml-weekday {
+  text-align: left;
+}
+.ml-day {
+  color: var(--glow);
+  font: 700 25mm/22mm var(--jp);
+}
+.ml-year {
+  margin-top: 3mm;
+  color: var(--dim);
+  font-size: 3.4mm;
+  letter-spacing: 0.08em;
+}
+.ml-occasions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.6mm 6mm;
+  align-content: center;
+  min-height: 11mm;
+  padding: 2mm 0;
+  font-size: 4mm;
+  line-height: 5.4mm;
+}
+.ml-occasions div {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ml-holiday {
+  color: var(--glow);
+}
+
+/* Facts */
+.ml-facts {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 2mm;
+}
+.ml-cycle {
+  grid-column: 1 / -1;
+  width: 148.8mm;
+  height: 8mm;
+  margin: 0 auto 3mm;
+  overflow: visible;
+}
+.ml-cycle line {
+  stroke: var(--dim);
+  stroke-width: 0.25;
+  opacity: 0.6;
+}
+.ml-gap {
+  fill: var(--sky);
+}
+.ml-label {
+  color: var(--dim);
+  font-size: 2.4mm;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.ml-value {
+  font: 700 5.4mm/8mm var(--jp);
+}
+.ml-small {
+  color: var(--dim);
+  font-size: 2.8mm;
+  line-height: 3.6mm;
+  text-wrap: balance;
+}
+.ml-fact .ml-small {
+  min-height: 7.2mm;
+}
+.ml-bright .ml-value,
+.ml-bright .ml-small {
+  color: var(--glow);
+}
+
+/* Words */
+.ml-words {
+  margin: auto 0;
+  padding: 3mm 0;
+}
+.ml-words > div,
+.ml-note {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.ml-words-jp {
+  font: 700 5.6mm/8mm var(--jp);
+  text-wrap: balance;
+}
+.ml-words-en {
+  font-size: 4.4mm;
+  font-style: italic;
+  line-height: 6mm;
+  text-wrap: balance;
+}
+.ml-note {
+  color: var(--glow);
+  font-size: 3.6mm;
+  font-weight: 600;
+}
+
+/* Cover */
+.ml-cover-year {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  font: 700 43mm/1 var(--jp);
+}
+.ml-cover-years {
+  font-size: 22mm;
+}
+.ml-cover-foot {
+  flex: none;
+  padding: 12mm 0 6mm;
+}
+.ml-cover-phases {
+  display: block;
+  width: 150mm;
+  margin: 0 auto 10mm;
+}
+.ml-cover-title {
+  font: 700 11mm/15mm var(--jp);
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+}
+.ml-cover-name {
+  margin-top: 2mm;
+  font-size: 4.2mm;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+.ml-cover-count {
+  margin-top: 2mm;
+  color: var(--dim);
+  font-size: 3.6mm;
+}
