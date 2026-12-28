@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { buildDay } from './calendar/buildDay'
 import { rangeDays } from './calendar/dates'
 import { CITIES } from './data/cities'
@@ -12,10 +12,17 @@ import { useProject } from './editor/useProject'
 import { sheetLayout } from './print/layout'
 import { PrintView } from './print/PrintView'
 import { getTemplate, TEMPLATES } from './templates'
+import { TodayView } from './today/TodayView'
 import type { DayOverride, Settings } from './types'
 import './App.css'
 
+function onHashChange(update: () => void) {
+  window.addEventListener('hashchange', update)
+  return () => window.removeEventListener('hashchange', update)
+}
+
 export default function App() {
+  const showToday = useSyncExternalStore(onHashChange, () => location.hash === '#today')
   const [project, setProject] = useProject()
   const [page, setPage] = useState('cover')
   const [printing, setPrinting] = useState(false)
@@ -33,7 +40,7 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (printing || e.altKey || e.ctrlKey || e.metaKey) return
+      if (printing || showToday || e.altKey || e.ctrlKey || e.metaKey) return
       if (e.target instanceof HTMLElement && e.target.closest('input, select, textarea')) return
       if (e.key === 'ArrowLeft') step(-1)
       if (e.key === 'ArrowRight') step(1)
@@ -62,6 +69,8 @@ export default function App() {
       setImportError(`Could not import ${file.name}: ${(e as Error).message}`)
     }
   }
+
+  if (showToday) return <TodayView project={project} />
 
   if (printing) {
     return (
@@ -104,6 +113,7 @@ export default function App() {
           <span>{day ? `Day ${dates.indexOf(day.iso) + 1} of ${dates.length}` : pages.length ? 'Cover' : 'No pages'}</span>
         </nav>
         <div className="app-actions">
+          <a href="#today">Today</a>
           <button type="button" onClick={() => fileInput.current!.click()}>
             Import
           </button>

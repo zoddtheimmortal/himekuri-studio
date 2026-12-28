@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import type { ReactNode } from 'react'
+import { useSize } from './useSize'
 import './editor.css'
 
 const PAGE_WIDTH_MM = 210
@@ -7,13 +8,7 @@ const PX_PER_MM = 96 / 25.4
 
 export function Preview({ pageHeightMm, children }: { pageHeightMm: number; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [box, setBox] = useState({ width: 0, height: 0 })
-
-  useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => setBox(entry.contentRect))
-    observer.observe(ref.current!)
-    return () => observer.disconnect()
-  }, [])
+  const box = useSize(ref)
 
   const width = PAGE_WIDTH_MM * PX_PER_MM
   const height = pageHeightMm * PX_PER_MM

@@ -35,6 +35,12 @@ Each has a matching cover:
 
 Your work is saved in the browser. Use **Export JSON** for a backup or to move it to another computer. Supported dates are 2020 to 2049.
 
+## Tear it off on screen
+
+Press **Today** in the editor, or open [himekuri-studio.vercel.app/#today](https://himekuri-studio.vercel.app/#today), for a calendar you can tear without printing. Each morning yesterday's page is waiting: drag it down, press the space bar or use the button to reveal today. It uses your theme, events and edits.
+
+<img src="docs/images/tear-off.gif" width="460" alt="Animation: the 31 December page is pulled down, tears loose and drops onto a pile, revealing 1 January">
+
 ## Print and bind
 
 Print single-sided at 100%, then clip or staple along the top strip, above the dotted line.

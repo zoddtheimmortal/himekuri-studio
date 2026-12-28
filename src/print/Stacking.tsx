@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import type { PerSheet } from '../types'
 import { GRID } from './layout'
+import { TINTS } from './tints'
 import './stacking.css'
 
 const W = 26
 const H = 36
 const CENTRE = { x: 80, y: 60 }
 const GAP = 14
-const TINTS = ['#f8cdd0', '#fbe3b0', '#cfe6c9', '#c9dcf2', '#dfd0f2', '#fbd3ba', '#c5e8e2', '#ebe7ae']
 const VIEW: Record<PerSheet, string> = { 1: '', 2: '38 27 84 66', 4: '28 10 104 100', 8: '2 -5 156 130' }
 const CUT_S = 0.7
 const STACK_S = 0.35
@@ -37,7 +37,7 @@ function pilePosition(k: number, perSheet: PerSheet, step: number) {
   return { x: CENTRE.x - W / 2, y: CENTRE.y - (H + offset * (perSheet - 1)) / 2 + k * offset }
 }
 
-function Face({ step }: { step: number }) {
+export function Face({ step }: { step: number }) {
   const happy = step === 3
   return (
     <g fill="none" stroke="#1a1a1a" strokeWidth="1" strokeLinecap="round">

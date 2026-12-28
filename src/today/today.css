@@ -1,0 +1,268 @@
+.today {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  background: #f1e6d2;
+  color: #1a1a1a;
+  font: 500 15px/1.4 Archivo, 'Noto Sans JP', sans-serif;
+}
+
+.today-bar,
+.today-foot {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.today-bar p {
+  margin: 0;
+  text-align: center;
+}
+
+.today a,
+.today button {
+  box-sizing: border-box;
+  justify-self: start;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #1a1a1a;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  line-height: 22px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.today-bar button {
+  justify-self: end;
+}
+
+.today button.today-primary {
+  border-color: #b0002d;
+  background: #b0002d;
+  color: #fff;
+  font-weight: 700;
+}
+
+.today button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.today :focus-visible {
+  outline: 2px solid #b0002d;
+  outline-offset: 2px;
+}
+
+.today-stage {
+  display: grid;
+  place-items: center;
+  margin: 12px 24px 8px;
+}
+
+.today-pad {
+  position: relative;
+}
+
+.today-scaled {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+}
+
+.today-sheet {
+  position: absolute;
+  inset: 0;
+}
+
+.today-top {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.today-top:active {
+  cursor: grabbing;
+}
+
+.today-cut {
+  height: 100%;
+  background: #fff;
+}
+
+.today-tearing {
+  z-index: 1;
+}
+
+.today-tearing,
+.today-loose {
+  filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.35));
+  will-change: transform;
+}
+
+.today-tearing .today-cut,
+.today-loose .today-cut {
+  clip-path: var(--cut);
+}
+
+.today-loose {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.today-thickness {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  box-shadow:
+    0 4px 0 -1px #fff, 0 4px 0 0 #c9bfae,
+    0 8px 0 -1px #fff, 0 8px 0 0 #c9bfae,
+    0 12px 0 -1px #fff, 0 12px 0 0 #c9bfae,
+    0 26px 40px rgb(80 55 20 / 0.35);
+}
+
+.today-stub {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  filter: drop-shadow(0 1.5px 1.5px rgb(0 0 0 / 0.4));
+  pointer-events: none;
+}
+
+.today-stub div {
+  height: 100%;
+  background: #fbf8f1;
+}
+
+.today-clip {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  z-index: 3;
+  width: 150px;
+  height: 40px;
+  margin-left: -75px;
+  border-radius: 8px;
+  background: #1a1a1a;
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.35);
+}
+
+.today-tag {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  padding: 14px 30px;
+  border: 3px solid #1a1a1a;
+  border-radius: 999px;
+  background: #fbe3b0;
+  color: #1a1a1a;
+  font: 800 34px/1.2 Archivo, sans-serif;
+  white-space: nowrap;
+  translate: -50% 0;
+  animation: today-bob 1.4s ease-in-out infinite alternate;
+}
+
+.today-actions {
+  grid-column: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.today-pile {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.today-pile div {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 40px;
+  height: 54px;
+}
+
+.today-buddy {
+  width: 40px;
+  height: 54px;
+  font-family: Archivo, sans-serif;
+}
+
+.today-buddy + .today-buddy {
+  margin-left: -8px;
+}
+
+.today-hop {
+  animation: today-hop 0.6s ease-out;
+}
+
+@keyframes today-bob {
+  to {
+    translate: -50% 10px;
+  }
+}
+
+@keyframes today-hop {
+  0% {
+    translate: 0 0;
+    scale: 1.2 0.7;
+  }
+  40% {
+    translate: 0 -26px;
+    scale: 0.95 1.08;
+  }
+  75% {
+    translate: 0 0;
+    scale: 1.1 0.88;
+  }
+}
+
+@media (max-width: 640px) {
+  .today-bar {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .today-bar p {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .today-bar button {
+    grid-column: 3;
+  }
+
+  .today-stage {
+    margin: 10px 14px 6px;
+  }
+
+  .today-foot {
+    grid-template-columns: auto 1fr;
+    padding: 10px;
+  }
+
+  .today-actions {
+    grid-column: 1;
+  }
+
+  .today-pile span,
+  .today-buddy:nth-last-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .today-tag,
+  .today-hop {
+    animation: none;
+  }
+}
