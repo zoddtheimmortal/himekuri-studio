@@ -1,4 +1,4 @@
-# Himekuri Calendar Builder
+# Himekuri Studio
 
 Design a Japanese daily tear-off calendar (日めくり) in the browser and print it, or save it as a PDF. Everything runs locally: dates, holidays, moon phases, rokuyō, solar terms and sunrise times are computed in the page.
 

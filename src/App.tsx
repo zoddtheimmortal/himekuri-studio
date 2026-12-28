@@ -84,7 +84,7 @@ export default function App() {
     <div className="app">
       <header className="app-bar">
         <h1>
-          日めくり <span>Tear-off calendar builder</span>
+          日めくり <span>Himekuri Studio</span>
         </h1>
         <nav aria-label="Pages">
           <button type="button" aria-label="Previous page" disabled={index === 0} onClick={() => step(-1)}>
